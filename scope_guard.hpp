@@ -145,7 +145,7 @@ namespace sg
 template<typename Callback>
 sg::detail::scope_guard<Callback>::scope_guard(Callback&& callback)
 noexcept(std::is_nothrow_constructible<Callback, Callback&&>::value)
-  : m_callback(std::forward<Callback>(callback)) /* use () instead of {} because
+  : m_callback(std::move(callback)) /* use () instead of {} because
     of DR 1467 (https://is.gd/WHmWuo), which still impacts older compilers
     (e.g. GCC 4.x and clang <=3.6, see https://godbolt.org/g/TE9tPJ and
     https://is.gd/Tsmh8G) */
